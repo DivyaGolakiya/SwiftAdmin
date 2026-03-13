@@ -136,7 +136,7 @@ namespace SwiftAdmin
 
         private void BindGrid()
         {
-            const string sql = "SELECT Id, Name, Price, Stock FROM dbo.Products ORDER BY Id";
+            const string sql = "SELECT ProductID AS Id, Name, Price, StockCount AS Stock FROM dbo.Products ORDER BY ProductID";
             using (var conn = new SqlConnection(ConnectionString))
             using (var cmd  = new SqlCommand(sql, conn))
             {
@@ -155,9 +155,9 @@ namespace SwiftAdmin
         {
             const string sql = @"
                 SELECT
-                    COUNT(*)                           AS Total,
-                    SUM(CASE WHEN Stock = 0  THEN 1 ELSE 0 END) AS OutOfStock,
-                    SUM(CASE WHEN Stock > 0 AND Stock < 10 THEN 1 ELSE 0 END) AS LowStock
+                    COUNT(*)                                                      AS Total,
+                    SUM(CASE WHEN StockCount = 0               THEN 1 ELSE 0 END) AS OutOfStock,
+                    SUM(CASE WHEN StockCount > 0 AND StockCount < 10 THEN 1 ELSE 0 END) AS LowStock
                 FROM dbo.Products";
 
             using (var conn = new SqlConnection(ConnectionString))
@@ -179,7 +179,7 @@ namespace SwiftAdmin
         private void InsertProduct(string name, decimal price, int stock)
         {
             const string sql = @"
-                INSERT INTO dbo.Products (Name, Price, Stock)
+                INSERT INTO dbo.Products (Name, Price, StockCount)
                 VALUES (@Name, @Price, @Stock)";
 
             using (var conn = new SqlConnection(ConnectionString))
@@ -197,8 +197,8 @@ namespace SwiftAdmin
         {
             const string sql = @"
                 UPDATE dbo.Products
-                SET Name = @Name, Price = @Price, Stock = @Stock
-                WHERE Id = @Id";
+                SET Name = @Name, Price = @Price, StockCount = @Stock
+                WHERE ProductID = @Id";
 
             using (var conn = new SqlConnection(ConnectionString))
             using (var cmd  = new SqlCommand(sql, conn))
@@ -214,7 +214,7 @@ namespace SwiftAdmin
 
         private void DeleteProduct(int id)
         {
-            const string sql = "DELETE FROM dbo.Products WHERE Id = @Id";
+            const string sql = "DELETE FROM dbo.Products WHERE ProductID = @Id";
 
             using (var conn = new SqlConnection(ConnectionString))
             using (var cmd  = new SqlCommand(sql, conn))
@@ -227,7 +227,7 @@ namespace SwiftAdmin
 
         private void LoadProductIntoForm(int id)
         {
-            const string sql = "SELECT Id, Name, Price, Stock FROM dbo.Products WHERE Id = @Id";
+            const string sql = "SELECT ProductID AS Id, Name, Price, StockCount AS Stock FROM dbo.Products WHERE ProductID = @Id";
 
             using (var conn = new SqlConnection(ConnectionString))
             using (var cmd  = new SqlCommand(sql, conn))
